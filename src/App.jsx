@@ -58,9 +58,16 @@ function MapIsland({ island, cleared, unlocked, onEnter }) {
 function IslandDetail({ island, progress, onBack, onEnterLevel }) {
   const unlockedIdx = (progress.islandLevels[island.id]?.levelIdx ?? 0);
   // Preload lackey and general images (eager URLs)
-  const lackeyImgs = Object.values(import.meta.glob("./assets/lackeys/*.{png,jpg,jpeg,webp,gif}", { eager: true, as: "url" }));
-  const generalImgs = Object.values(import.meta.glob("./assets/generals/*.{png,jpg,jpeg,webp,gif}", { eager: true, as: "url" }));
+  const lackeyImgsRaw = import.meta.glob("./assets/lackeys/*.{png,jpg,jpeg,webp,gif}", { eager: true, as: "url" });
+  const generalImgsRaw = import.meta.glob("./assets/generals/*.{png,jpg,jpeg,webp,gif}", { eager: true, as: "url" });
+  
+  const lackeyImgs = Object.values(lackeyImgsRaw);
+  const generalImgs = Object.values(generalImgsRaw);
   const generalImg = generalImgs[0];
+  
+  console.log("Lackey images loaded:", lackeyImgs.length, lackeyImgs);
+  console.log("General images loaded:", generalImgs.length, generalImgs);
+  
   // Node positions (rough curve across the map). Provide up to 6 for Contigua.
   const nodes = [
     { left: "10%", top: "65%" },
@@ -71,8 +78,6 @@ function IslandDetail({ island, progress, onBack, onEnterLevel }) {
     { left: "92%", top: "45%" },
   ];
   const bg = isleExpanded;
-  console.log("Lackeys loaded:", import.meta.glob("./assets/lackeys/*.{png,jpg,jpeg,webp,gif}", { eager: true, as: "url" }));
-console.log("Generals loaded:", import.meta.glob("./assets/generals/*.{png,jpg,jpeg,webp,gif}", { eager: true, as: "url" }));
 
   return (
     <div className="isle-detail">
